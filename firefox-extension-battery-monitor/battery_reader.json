@@ -1,0 +1,7 @@
+{
+  "name": "battery_reader",
+  "description": "Reads battery information from system files",
+  "path": "/path/to/extension/read_battery.py",
+  "type": "stdio",
+  "allowed_extensions": ["batt_ext_ff@mozilla.org"]
+}

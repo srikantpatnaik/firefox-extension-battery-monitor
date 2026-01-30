@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <style>
+    body {
+      width: 250px;
+      min-height: 150px;
+      padding: 15px;
+      font-family: Arial, sans-serif;
+      text-align: center;
+    }
+
+    h3 {
+      margin-top: 0;
+      margin-bottom: 15px;
+    }
+
+    #battery-display {
+      font-size: 40px;
+      font-weight: bold;
+      margin: 10px 0;
+    }
+
+    #status {
+      font-size: 14px;
+      color: #666;
+      margin: 10px 0;
+    }
+
+    #time-info {
+      font-size: 14px;
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid #eee;
+    }
+
+    .charging-status {
+      color: #4CAF50;
+      font-weight: bold;
+    }
+
+    .discharging-status {
+      color: #F44336;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <h3>Battery Status</h3>
+  <div id="battery-display">--%</div>
+  <div id="status">Loading...</div>
+  <div id="time-info">Time: Calculating...</div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

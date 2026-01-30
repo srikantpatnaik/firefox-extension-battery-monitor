@@ -1,0 +1,25 @@
+{
+  "manifest_version": 2,
+  "name": "Battery Percentage",
+  "version": "1.0",
+  "description": "Displays battery percentage in the toolbar",
+  "applications": {
+    "gecko": {
+      "id": "batt_ext_ff@mozilla.org"
+    }
+  },
+  "permissions": [
+    "nativeMessaging",
+    "storage",
+    "alarms",
+    "notifications"
+  ],
+  "background": {
+    "scripts": ["background.js"],
+    "persistent": true
+  },
+  "browser_action": {
+    "default_popup": "popup.html",
+    "default_title": "Battery Percentage"
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "name": "battery-percentage",
+  "title": "Battery Percentage",
+  "description": "Displays battery percentage in the toolbar by reading from system files",
+  "version": "1.1.0",
+  "author": "Battery Extension Developer",
+  "homepage_url": "https://github.com/yourusername/battery-extension",
+  "manifest_version": 2,
+  "applications": {
+    "gecko": {
+      "id": "batt_ext_ff@mozilla.org",
+      "strict_min_version": "58.0"
+    }
+  },
+  "permissions": [
+    "nativeMessaging",
+    "storage",
+    "alarms",
+    "notifications"
+  ],
+  "background": {
+    "scripts": ["background.js"],
+    "persistent": true
+  },
+  "browser_action": {
+    "default_popup": "popup.html",
+    "default_title": "Battery Percentage"
+  }
+}
