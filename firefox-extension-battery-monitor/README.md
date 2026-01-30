@@ -91,11 +91,20 @@ Run the installation script to set up the native messaging component:
 ./install.sh
 ```
 
+This script will:
+- Make the Python script executable
+- Test the Python script functionality
+- Create the native messaging hosts directory if it doesn't exist
+- Copy and update the manifest file with the correct path to the Python script
+- Place the manifest file in `~/.mozilla/native-messaging-hosts/`
+
 ### Building XPI Package
 To create a distributable XPI file:
 ```bash
 ./build_xpi.sh
 ```
+
+This creates a `battery-percentage.xpi` file that can be installed in Firefox.
 
 ## Verification
 
@@ -135,3 +144,23 @@ If the extension shows "Err" or doesn't update:
 4. Check that Firefox was restarted after installing the native messaging component
 5. Look at Firefox's browser console for any error messages
 6. Run the Python script directly to test: `python3 read_battery.py <<< $'\\x00\\x00\\x00\\x00'`
+
+### Common Error: "Native messaging disconnected without response"
+
+If you see this error in the Firefox console:
+```
+Native messaging disconnected without response background.js:50:19
+Native messaging failed, trying direct file access (will not work in extension): Error: Native messaging disconnected without response
+```
+
+This usually indicates:
+1. The native messaging host is not properly installed
+2. The path to the Python script in the manifest is incorrect
+3. The Python script doesn't have execute permissions
+4. The Firefox extension ID in the manifest doesn't match the actual extension ID
+
+To fix:
+1. Run the installation script again: `./install.sh`
+2. Verify the manifest file has the correct path: `cat ~/.mozilla/native-messaging-hosts/battery_reader.json`
+3. Ensure the Python script is executable: `chmod +x read_battery.py`
+4. Restart Firefox completely after installing the native messaging component

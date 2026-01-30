@@ -12,7 +12,7 @@ full_message = length_prefix + message
 
 # Run the script and send the message
 process = subprocess.Popen(
-    ['python3', '/home/sri/Documents/batt_ext_ff/batt_ext_ff/read_battery.py'],
+    ['python3', '/home/sri/Documents/batt_ext_ff/firefox-extension-battery-monitor/read_battery.py'],
     stdin=subprocess.PIPE,
     stdout=subprocess.PIPE
 )
